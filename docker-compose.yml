@@ -1,0 +1,21 @@
+services:
+  assistant:
+    build: .
+    container_name: outbound-caller-vobiz
+    restart: unless-stopped
+    env_file:
+      - .env
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+      FASTAPI_PORT: "5065"
+      XDG_CACHE_HOME: "/home/appuser/.cache"
+      HF_HOME: "/home/appuser/.cache/huggingface"
+      HUGGINGFACE_HUB_CACHE: "/home/appuser/.cache/huggingface/hub" 
+
+    ports:
+      - "5065:5065"
+    volumes:
+      - ./accounts_key.json:/app/accounts_key.json:ro
+      - ./lk_cache:/home/appuser/.cache
+    command: python main.py start
